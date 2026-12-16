@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211711">
+<title>Liya ko Coffee | منوی کافه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--espresso:#211711;--coffee:#493126;--caramel:#a87950;--cream:#f6f0e7;--paper:#fffdf8;--muted:#88796d;--line:#e9dfd2;--sage:#75816c;--gold:#c49b68;--shadow:0 18px 50px #2b1c1210}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--espresso);font-family:'Vazirmatn',Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.hero{position:relative;min-height:440px;color:#fff;background:linear-gradient(90deg,#1c120bdc 0%,#1c120b7a 52%,#1c120b38 100%),url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85') center 52%/cover;display:flex;align-items:center;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--cream))}
+.hero-inner{position:relative;z-index:1;width:min(1120px,92%);margin:auto;padding:65px 0 90px}
+.brandline{display:flex;align-items:center;gap:12px;margin-bottom:46px}.mark{width:48px;height:48px;border:1px solid #ffffff80;border-radius:50%;display:grid;place-items:center;font:italic 25px Georgia,serif;color:#e4c59d}.brand{font:500 25px Georgia,serif;letter-spacing:1.5px;direction:ltr}.brand small{display:block;font:400 9px 'Vazirmatn',sans-serif;letter-spacing:4px;color:#dfc9ae;margin-top:4px}
+.eyebrow{color:#e6c69e;font-size:11px;letter-spacing:2px;margin-bottom:14px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.35;font-weight:500;margin:0 0 14px;max-width:620px}.hero p{color:#eee1d2;font-size:14px;line-height:2;max-width:440px;margin:0}.hero-actions{display:flex;gap:12px;align-items:center;margin-top:28px}.cta{border:0;border-radius:40px;padding:12px 23px;background:#d8b58c;color:#26180f;font-weight:700}.ghost{border:1px solid #ffffff80;background:#ffffff12;color:white;border-radius:40px;padding:11px 20px}
+main{width:min(1120px,92%);margin:-34px auto 0;position:relative;z-index:2}.introbar{display:flex;justify-content:space-between;align-items:center;gap:15px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 20px;box-shadow:var(--shadow)}.introbar strong{font-weight:600}.introbar span{font-size:11px;color:var(--muted)}.admin-link{border:1px solid var(--line);background:#fffaf2;color:var(--coffee);padding:9px 15px;border-radius:30px;font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:48px 0 20px}.section-head h2{font-size:25px;font-weight:600;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.categories{display:flex;gap:10px;overflow:auto;padding:2px 0 14px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}.cat{white-space:nowrap;border:1px solid var(--line);background:#fffaf3;color:var(--coffee);padding:10px 18px;border-radius:30px;font-size:12px}.cat.active{background:var(--espresso);color:#fff;border-color:var(--espresso)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.product{background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 9px 28px #2b1c1208;transition:.25s}.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.product-photo{height:205px;position:relative;background:#d7c7b5;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.product:hover .product-photo img{transform:scale(1.05)}.photo-tag{position:absolute;top:13px;right:13px;background:#211711d9;color:#fff;border-radius:30px;padding:5px 10px;font-size:10px}.product-info{padding:17px 18px 18px}.product-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.product h3{font-size:16px;font-weight:600;margin:0}.price{color:#93683f;font-size:13px;font-weight:800;white-space:nowrap}.desc{color:var(--muted);font-size:11px;line-height:1.9;margin:9px 0 0;min-height:40px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin:70px 0;background:#e9dfd2;border-radius:24px;overflow:hidden}.story img{width:100%;height:300px;object-fit:cover}.story-copy{padding:25px 35px}.story-copy span{color:#93683f;font-size:11px;letter-spacing:2px}.story-copy h2{font-size:26px;font-weight:500;margin:10px 0}.story-copy p{font-size:13px;color:#76675b;line-height:2.2}
+footer{margin-top:65px;background:var(--espresso);color:#eee2d4;text-align:center;padding:42px 15px 30px}footer .brand{font-size:22px}footer p{font-size:11px;color:#b8a797;margin:12px 0 0}
+.empty{grid-column:1/-1;text-align:center;padding:55px 15px;background:#fffaf3;border-radius:18px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#160e0ed9;z-index:10;display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(6px)}.modal.show{display:flex}.dialog{background:var(--cream);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:24px;padding:22px;box-shadow:0 25px 80px #0005}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialog-head h2{font-size:20px;margin:0}.close{border:1px solid var(--line);background:#fff;border-radius:50%;width:38px;height:38px;color:var(--coffee);font-size:20px}
+.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffdf9;padding:12px 13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--caramel);box-shadow:0 0 0 3px #a8795018}
+.btn{border:0;border-radius:12px;padding:11px 17px;background:var(--espresso);color:#fff;font-weight:600}.btn.light{background:#e8ddcf;color:var(--coffee)}.btn.red{background:#8d4036}.btn.gold{background:#c69d6c;color:#26180f}.actions{display:flex;gap:9px;flex-wrap:wrap}.login-note{font-size:11px;color:var(--muted);line-height:1.8}
+.admin-layout{display:grid;grid-template-columns:180px 1fr;gap:18px}.admin-side{background:var(--espresso);border-radius:17px;padding:17px;color:#fff}.admin-side .brand{font-size:17px}.admin-side p{font-size:10px;color:#c8b6a4}.admin-main{min-width:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:19px}.admin-list{display:grid;gap:9px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);padding:10px;border-radius:13px}.admin-row strong{font-size:12px}.admin-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.admin-row .actions button{font-size:10px;padding:7px 10px}.status{font-size:10px;border-radius:20px;padding:4px 8px;background:#e6eee2;color:#52664a}.status.off{background:#f3e3df;color:#944b40}.form-actions{display:flex;gap:9px;margin-top:18px}.form-actions>*{flex:1}
+@media(max-width:760px){.hero{min-height:410px}.hero-inner{padding:48px 0 80px}.brandline{margin-bottom:38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-photo{height:155px}.product-info{padding:13px}.product h3{font-size:14px}.price{font-size:11px}.story{grid-template-columns:1fr;gap:0;margin:48px 0}.story img{height:210px}.story-copy{padding:22px}.admin-layout{grid-template-columns:1fr}.admin-side{display:flex;justify-content:space-between;align-items:center}.admin-side p{display:none}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:15px}}
+@media(max-width:420px){.grid{gap:9px}.product-photo{height:130px}.product-info{padding:10px}.desc{font-size:10px}.introbar{padding:12px}.section-head h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="brandline"><div class="mark">L</div><div class="brand">Liya ko Coffee<small>COFFEE · MOMENTS · YOU</small></div></div>
+  <div class="eyebrow">A LITTLE PAUSE, A BETTER DAY</div>
+  <h1>لحظه‌ای برای<br>خودت، با عطر قهوه</h1>
+  <p>از اولین عطر اسپرسو تا آخرین جرعه نوشیدنی محبوبت؛ اینجا حال خوب، آرام و تازه دم می‌شود.</p>
+  <div class="hero-actions"><button class="cta" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">دیدن منو</button><button class="ghost" onclick="openLogin()">ورود مدیریت</button></div>
+ </div>
+</header>
+<main>
+ <div class="introbar"><div><strong>منوی امروز لیاکو</strong><br><span>با عشق آماده شده، برای لحظه‌های خوب شما</span></div><button class="admin-link" onclick="openLogin()">پنل مدیریت ↗</button></div>
+ <section id="menu">
+  <div class="section-head"><div><h2>منوی ما</h2><p>انتخابی خوش‌طعم برای هر سلیقه</p></div><span class="eyebrow">OUR MENU</span></div>
+  <nav id="categories" class="categories"></nav>
+  <div id="products" class="grid"></div>
+ </section>
+ <section class="story"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="قهوه و لحظه آرام"><div class="story-copy"><span>THE LIYA KO FEELING</span><h2>قهوه فقط یک نوشیدنی نیست</h2><p>گاهی یک فنجان قهوه، بهانه‌ای‌ست برای مکث کردن، نفس عمیق کشیدن و ساختن یک خاطره کوچک و دوست‌داشتنی.</p></div></section>
+</main>
+<footer><div class="brand">Liya ko Coffee</div><p>با عشق، برای لحظه‌های خوب شما · منوی دیجیتال کافه</p></footer>
+
+<div id="login" class="modal"><div class="dialog" style="max-width:420px"><div class="dialog-head"><h2>ورود به مدیریت لیاکو</h2><button class="close" onclick="closeModal('login')">×</button></div><div class="field"><label>رمز عبور مدیر</label><input id="pass" type="password" placeholder="رمز عبور را وارد کنید"></div><button class="btn gold" style="width:100%" onclick="login()">ورود به پنل</button><p class="login-note">نسخه آزمایشی: رمز اولیه 1234 است. پیش از استفاده عمومی باید ورود امن آنلاین راه‌اندازی شود.</p></div></div>
+<div id="admin" class="modal"><div class="dialog"><div class="dialog-head"><h2>مدیریت کافه</h2><button class="close" onclick="closeModal('admin')">×</button></div>
+ <div class="admin-layout"><aside class="admin-side"><div class="brand">Liya ko</div><p>COFFEE ADMIN STUDIO<br>مدیریت منوی کافه</p><button class="btn gold" onclick="openEditor()">+ محصول جدید</button></aside>
+ <div class="admin-main"><div class="stats"><div class="stat"><small>کل محصولات</small><b id="total">۰</b></div><div class="stat"><small>محصولات فعال</small><b id="activeCount">۰</b></div><div class="stat"><small>دسته‌بندی‌ها</small><b id="catCount">۰</b></div></div><div class="actions" style="margin-bottom:12px"><button class="btn" onclick="openEditor()">افزودن محصول</button><button class="btn light" onclick="changePassword()">تغییر رمز</button></div><div id="adminList" class="admin-list"></div><p class="login-note">این نسخه فعلاً اطلاعات را در همین مرورگر نگه می‌دارد. اتصال پایگاه داده آنلاین در مرحله بعد انجام می‌شود.</p></div></div>
+</div></div>
+<div id="editor" class="modal"><div class="dialog" style="max-width:500px"><div class="dialog-head"><h2 id="editorTitle">افزودن محصول</h2><button class="close" onclick="closeModal('editor')">×</button></div><input id="pid" type="hidden">
+ <div class="field"><label>نام محصول</label><input id="pname" placeholder="مثلاً لاته وانیلی"></div>
+ <div class="field"><label>دسته‌بندی</label><select id="pcat"><option>قهوه گرم</option><option>قهوه سرد</option><option>نوشیدنی</option><option>کیک و دسر</option><option>صبحانه و میان‌وعده</option></select></div>
+ <div class="field"><label>قیمت (تومان)</label><input id="pprice" type="number" min="0" placeholder="مثلاً ۱۲۰۰۰۰"></div>
+ <div class="field"><label>توضیحات کوتاه</label><textarea id="pdesc" rows="2" placeholder="مواد تشکیل‌دهنده یا توضیح محصول"></textarea></div>
+ <div class="field"><label>آدرس تصویر محصول</label><input id="pimage" placeholder="لینک عکس محصول"></div>
+ <div class="form-actions"><button class="btn gold" onclick="saveProduct()">ذخیره محصول</button><button class="btn light" onclick="closeModal('editor')">انصراف</button></div>
+</div></div>
+<script>
+const starter=[
+{id:1,name:"اسپرسو",cat:"قهوه گرم",price:65000,desc:"شات خالص اسپرسو با عطر عمیق و کرمای مخملی",image:"https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=900&q=80",active:true},
+{id:2,name:"آمریکانو",cat:"قهوه گرم",price:85000,desc:"اسپرسو و آب داغ؛ ساده، متعادل و خوش‌عطر",image:"https://images.unsplash.com/photo-1551030173-122aABC?auto=format&fit=crop&w=900&q=80",active:true},
+{id:3,name:"لاته",cat:"قهوه گرم",price:115000,desc:"اسپرسو و شیر بخار داده‌شده با بافتی لطیف",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",active:true},
+{id:4,name:"آیس لاته",cat:"قهوه سرد",price:125000,desc:"ترکیب خنک اسپرسو و شیر، روی یخ",image:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80",active:true},
+{id:5,name:"کیک روز",cat:"کیک و دسر",price:95000,desc:"یک همراه شیرین برای فنجان قهوه شما",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",active:true},
+{id:6,name:"کاپوچینو",cat:"قهوه گرم",price:105000,desc:"اسپرسو، شیر گرم و فوم لطیف",image:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=80",active:true}
+];
+let items=JSON.parse(localStorage.getItem("liyaItemsV2")||"null")||starter;
+let password=localStorage.getItem("liyaPassV2")||"1234",active="همه";
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return Number(n||0).toLocaleString("fa-IR")+" تومان"}
+function save(){localStorage.setItem("liyaItemsV2",JSON.stringify(items))}
+function render(){
+ const cats=["همه",...new Set(items.map(x=>x.cat))];
+ $("categories").innerHTML=cats.map(c=>`<button class="cat ${active===c?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+ $("categories").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()});
+ const list=items.filter(x=>x.active!==false&&(active==="همه"||x.cat===active));
+ $("products").innerHTML=list.length?list.map(x=>`<article class="product"><div class="product-photo"><img loading="lazy" src="${esc(x.image||"https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80")}" alt="${esc(x.name)}" onerror="this.src='https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80'"><span class="photo-tag">${esc(x.cat)}</span></div><div class="product-info"><div class="product-top"><h3>${esc(x.name)}</h3><span class="price">${money(x.price)}</span></div><p class="desc">${esc(x.desc||"")}</p></div></article>`).join(""):'<div class="empty">در این دسته فعلاً محصولی نمایش داده نمی‌شود.</div>';
+}
+function openModal(id){$(id).classList.add("show")}function closeModal(id){$(id).classList.remove("show")}
+function openLogin(){$("pass").value="";openModal("login")}
+function login(){if($("pass").value===password){closeModal("login");adminRender();openModal("admin")}else alert("رمز عبور درست نیست")}
+$("pass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+function adminRender(){
+ $("total").textContent=items.length.toLocaleString("fa-IR");$("activeCount").textContent=items.filter(x=>x.active!==false).length.toLocaleString("fa-IR");$("catCount").textContent=new Set(items.map(x=>x.cat)).size.toLocaleString("fa-IR");
+ $("adminList").innerHTML=items.map(x=>`<div class="admin-row"><div><strong>${esc(x.name)}</strong><small>${money(x.price)} · ${esc(x.cat)}</small><span class="status ${x.active===false?"off":""}">${x.active===false?"ناموجود":"فعال"}</span></div><div class="actions"><button class="btn light" data-toggle="${x.id}">${x.active===false?"فعال‌سازی":"ناموجود"}</button><button class="btn" data-edit="${x.id}">ویرایش</button><button class="btn red" data-del="${x.id}">حذف</button></div></div>`).join("")||'<div class="empty">هنوز محصولی ثبت نشده است.</div>';
+ $("adminList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEditor(+b.dataset.edit));
+ $("adminList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("این محصول حذف شود؟")){items=items.filter(x=>x.id!==+b.dataset.del);save();adminRender();render()}});
+ $("adminList").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{let x=items.find(a=>a.id===+b.dataset.toggle);x.active=x.active===false;save();adminRender();render()});
+}
+function openEditor(id=null){let x=items.find(a=>a.id===id);$("editorTitle").textContent=x?"ویرایش محصول":"افزودن محصول";$("pid").value=x?.id||"";$("pname").value=x?.name||"";$("pcat").value=x?.cat||"قهوه گرم";$("pprice").value=x?.price??"";$("pdesc").value=x?.desc||"";$("pimage").value=x?.image||"";closeModal("admin");openModal("editor")}
+function saveProduct(){let name=$("pname").value.trim(),price=+$("pprice").value;if(!name||!$("pprice").value||price<0){alert("نام و قیمت معتبر را وارد کنید.");return}let obj={id:$("pid").value?+$("pid").value:Date.now(),name,cat:$("pcat").value,price,desc:$("pdesc").value.trim(),image:$("pimage").value.trim(),active:true};let i=items.findIndex(x=>x.id===obj.id);if(i>=0){obj.active=items[i].active;items[i]=obj}else items.push(obj);save();closeModal("editor");adminRender();openModal("admin");render()}
+function changePassword(){let p=prompt("رمز جدید (حداقل ۴ نویسه):");if(p&&p.length>=4){password=p;localStorage.setItem("liyaPassV2",p);alert("رمز این مرورگر تغییر کرد.")}}
+render();
+</script>
+</body></html>
